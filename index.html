@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ee4d2d">
+  <meta name="description" content="Shop everyday favorites, flash deals, and more at QUICKCART.">
+  <title>QUICKCART — Shop smarter, live better</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="topline">
+    <div class="page-width topline-inner">
+      <p>Free shipping on your first order <span aria-hidden="true">✦</span> Shop and save every day</p>
+      <a href="#discover">Explore today's deals <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="page-width header-main">
+      <a class="brand" href="#" aria-label="QUICKCART home">
+        <svg class="brand-mark" viewBox="0 0 52 46" role="img" aria-label="Shopping cart">
+          <path class="speed-line" d="M2 12h10M0 20h8M3 28h8" />
+          <path class="cart-outline" d="M13 8h5l5 23h21l5-16H21" />
+          <path class="cart-outline" d="M23 31l-2 5h25" />
+          <circle class="cart-wheel" cx="26" cy="40" r="2.7" />
+          <circle class="cart-wheel" cx="43" cy="40" r="2.7" />
+        </svg>
+        <span class="brand-word">QUICK<span>CART</span></span>
+      </a>
+
+      <div class="search-area">
+        <form class="search-form" id="search-form" role="search">
+          <label class="sr-only" for="search-input">Search products</label>
+          <input id="search-input" type="search" placeholder="Search for products, brands and more" autocomplete="off">
+          <button class="search-button" type="submit" aria-label="Search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+          </button>
+        </form>
+        <nav class="trending-searches" aria-label="Trending searches">
+          <button type="button" data-search="wireless earbuds">Wireless earbuds</button>
+          <button type="button" data-search="tote bag">Tote bag</button>
+          <button type="button" data-search="skincare">Skincare</button>
+          <button type="button" data-search="desk lamp">Desk lamp</button>
+          <button type="button" data-search="water bottle">Water bottle</button>
+        </nav>
+      </div>
+
+      <button class="cart-trigger" id="cart-trigger" type="button" aria-label="Open shopping cart">
+        <svg viewBox="0 0 28 28" aria-hidden="true">
+          <path d="M3 5h3l2.4 13.2a2 2 0 0 0 2 1.7h10.8a2 2 0 0 0 1.9-1.5L25 10H7"></path>
+          <circle cx="11" cy="24" r="1.7"></circle>
+          <circle cx="21" cy="24" r="1.7"></circle>
+        </svg>
+        <span class="cart-label">Cart</span>
+        <span class="cart-count" id="cart-count" aria-live="polite">0</span>
+      </button>
+      <div class="account-area">
+        <button class="account-trigger" id="account-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+          <span class="account-avatar" id="account-avatar">Q</span>
+          <span class="account-trigger-copy"><strong id="account-name">Sign in</strong><small id="account-role">Welcome to QUICKCART</small></span>
+          <span class="account-chevron" aria-hidden="true">⌄</span>
+        </button>
+        <div class="account-menu" id="account-menu" hidden></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-width portal-banner" id="portal-banner" hidden>
+      <div>
+        <span class="portal-banner-kicker">QUICKCART TEAM</span>
+        <strong id="portal-banner-title">Your portal is ready</strong>
+        <span id="portal-banner-description">Manage your QUICKCART workspace.</span>
+      </div>
+      <button id="portal-open" type="button">Open portal <span aria-hidden="true">→</span></button>
+    </section>
+    <section class="page-width role-dashboard" id="role-dashboard" hidden aria-live="polite">
+      <div id="dashboard-content"></div>
+    </section>
+
+    <section class="page-width hero-layout" aria-label="Featured promotions">
+      <div class="hero-main" id="hero-main">
+        <div class="hero-copy">
+          <span class="eyebrow" id="hero-eyebrow">THE BIG WEEKEND SALE</span>
+          <h1 id="hero-title">A little treat.<br>A lot of savings.</h1>
+          <p id="hero-description">Make room for the things you love, for less.</p>
+          <a class="hero-cta" id="hero-cta" href="#discover">Shop the edit <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-art" id="hero-art" aria-hidden="true">
+          <span class="hero-orbit orbit-one"></span>
+          <span class="hero-orbit orbit-two"></span>
+          <span class="hero-product">🛍️</span>
+          <span class="hero-spark spark-one">✦</span>
+          <span class="hero-spark spark-two">✧</span>
+          <span class="hero-discount">UP TO<br><strong>70%</strong><br>OFF</span>
+        </div>
+        <button class="slider-arrow slider-prev" id="slider-prev" type="button" aria-label="Previous promotion">‹</button>
+        <button class="slider-arrow slider-next" id="slider-next" type="button" aria-label="Next promotion">›</button>
+        <div class="slider-dots" id="slider-dots" aria-label="Choose promotion"></div>
+      </div>
+      <div class="side-promos">
+        <a class="side-promo side-promo-lilac" href="#discover" data-category="Beauty">
+          <span class="side-promo-label">SELF-CARE, SORTED</span>
+          <strong>Little rituals,<br>lovely prices.</strong>
+          <span class="side-promo-emoji" aria-hidden="true">🧴</span>
+          <span class="side-promo-link">Shop beauty <b aria-hidden="true">↗</b></span>
+        </a>
+        <a class="side-promo side-promo-mint" href="#discover" data-category="Home & Living">
+          <span class="side-promo-label">MAKE YOURSELF AT HOME</span>
+          <strong>Fresh finds for<br>your happy place.</strong>
+          <span class="side-promo-emoji" aria-hidden="true">🪴</span>
+          <span class="side-promo-link">Shop home <b aria-hidden="true">↗</b></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="page-width service-row" aria-label="Quick services">
+      <a class="service-item" href="#discover">
+        <span class="service-icon service-orange" aria-hidden="true">🚚</span><span>Free Shipping</span>
+      </a>
+      <a class="service-item" href="#flash-deals">
+        <span class="service-icon service-pink" aria-hidden="true">⚡</span><span>Flash Deals</span>
+      </a>
+      <button class="service-item service-action" type="button" data-open-vouchers>
+        <span class="service-icon service-purple" aria-hidden="true">🎟️</span><span>Vouchers</span>
+      </button>
+      <button class="service-item service-action" type="button" data-mall-filter>
+        <span class="service-icon service-yellow" aria-hidden="true">✦</span><span>Mall</span>
+      </button>
+      <a class="service-item" href="#discover">
+        <span class="service-icon service-green" aria-hidden="true">🏷️</span><span>99¢ Deals</span>
+      </a>
+    </section>
+
+    <section class="page-width category-section" aria-labelledby="category-title">
+      <div class="section-heading category-heading">
+        <div>
+          <span class="section-kicker">A GOOD PLACE TO START</span>
+          <h2 id="category-title">Shop by category</h2>
+        </div>
+        <span class="category-hint">Find your kind of thing <span aria-hidden="true">⌄</span></span>
+      </div>
+      <div class="category-list" id="category-list" aria-label="Filter products by category">
+        <button class="category-chip active" type="button" data-category="All" aria-pressed="true"><span>✦</span> All finds</button>
+        <button class="category-chip" type="button" data-category="Electronics" aria-pressed="false"><span>🎧</span> Electronics</button>
+        <button class="category-chip" type="button" data-category="Fashion" aria-pressed="false"><span>🧥</span> Fashion</button>
+        <button class="category-chip" type="button" data-category="Home & Living" aria-pressed="false"><span>🏠</span> Home &amp; Living</button>
+        <button class="category-chip" type="button" data-category="Gadgets" aria-pressed="false"><span>⌚</span> Gadgets</button>
+        <button class="category-chip" type="button" data-category="Groceries" aria-pressed="false"><span>🍯</span> Groceries</button>
+        <button class="category-chip" type="button" data-category="Beauty" aria-pressed="false"><span>🧴</span> Beauty</button>
+        <button class="category-chip" type="button" data-category="Sports" aria-pressed="false"><span>🏃</span> Sports</button>
+        <button class="category-chip" type="button" data-category="Automotive" aria-pressed="false"><span>🚗</span> Automotive</button>
+      </div>
+    </section>
+
+    <section class="page-width flash-section" id="flash-deals" aria-labelledby="flash-title">
+      <div class="flash-header">
+        <div class="flash-title-group">
+          <span class="flash-bolt" aria-hidden="true">⚡</span>
+          <div>
+            <span class="section-kicker">GOOD THINGS GO QUICK</span>
+            <h2 id="flash-title">Flash deals</h2>
+          </div>
+        </div>
+        <div class="countdown-wrap">
+          <span>Deals end in</span>
+          <div class="countdown" id="countdown" aria-label="Time remaining">
+            <span>00</span><i>:</i><span>00</span><i>:</i><span>00</span>
+          </div>
+        </div>
+        <a href="#discover" class="view-all">See all deals <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="flash-products" id="flash-products"></div>
+    </section>
+
+    <section class="page-width discover-section" id="discover" aria-labelledby="discover-title">
+      <div class="discover-heading">
+        <div>
+          <span class="section-kicker">PICKED FOR YOUR NEXT HAPPY DANCE</span>
+          <h2 id="discover-title">Daily discover</h2>
+        </div>
+        <p>Little upgrades. Lovely prices. All yours to find.</p>
+      </div>
+      <div class="discover-toolbar">
+        <div class="active-filter" id="active-filter">Showing all lovely finds</div>
+        <label class="sort-control" for="sort-select">Sort by
+          <select id="sort-select">
+            <option value="featured">Featured</option>
+            <option value="price-low">Price: low to high</option>
+            <option value="price-high">Price: high to low</option>
+            <option value="rating">Top rated</option>
+          </select>
+        </label>
+      </div>
+      <div class="product-grid" id="product-grid" aria-live="polite"></div>
+      <p class="empty-state" id="empty-state" hidden>No finds match that just yet. Try another search or category.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-width footer-inner">
+      <a class="brand footer-brand" href="#" aria-label="QUICKCART home">
+        <span class="footer-brand-icon" aria-hidden="true">✦</span>
+        <span class="brand-word">QUICK<span>CART</span></span>
+      </a>
+      <p>Good finds. Great days. <span aria-hidden="true">♥</span></p>
+      <span class="footer-small">© 2025 QUICKCART Marketplace</span>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-labelledby="cart-title" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <span class="section-kicker">YOUR LITTLE PILE OF JOY</span>
+        <h2 id="cart-title">Your cart <span id="drawer-item-count">(0)</span></h2>
+      </div>
+      <button class="drawer-close" id="drawer-close" type="button" aria-label="Close cart">×</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-empty" id="cart-empty">
+      <span aria-hidden="true">🛍️</span>
+      <strong>Your cart is waiting for a happy find.</strong>
+      <button class="continue-shopping" id="continue-shopping" type="button">Let's go shopping</button>
+    </div>
+    <div class="drawer-bottom">
+      <form class="promo-form" id="promo-form">
+        <label for="promo-input">Have a little something extra?</label>
+        <div class="promo-input-row">
+          <input id="promo-input" type="text" placeholder="Try QUICK10" autocomplete="off">
+          <button type="submit" id="promo-button">Apply</button>
+        </div>
+        <p class="promo-message" id="promo-message" aria-live="polite"></p>
+      </form>
+      <div class="cart-totals">
+        <div><span>Subtotal</span><strong id="cart-subtotal">₱0.00</strong></div>
+        <div class="discount-row" id="discount-row" hidden><span>QUICK10 savings</span><strong id="cart-discount">−₱0.00</strong></div>
+        <div class="total-row"><span>Total</span><strong id="cart-total">₱0.00</strong></div>
+        <p>Shipping calculated at checkout</p>
+      </div>
+      <button class="checkout-button" id="checkout-button" type="button">Continue to checkout <span aria-hidden="true">→</span></button>
+      <p class="checkout-note">A little more joy, just one step away ✨</p>
+    </div>
+  </aside>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal-backdrop" id="product-backdrop" hidden></div>
+  <section class="app-modal product-modal" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="product-detail-title" hidden>
+    <button class="modal-close" type="button" data-close-product aria-label="Close product details">×</button>
+    <div id="product-detail-content"></div>
+  </section>
+
+  <video class="login-background-video" id="login-background-video" muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster="assets/quickcart-login-poster.jpg" src="assets/login-clips/hobbycraft.mp4">
+  </video>
+  <div class="login-video-copy" id="login-video-copy" aria-hidden="true">
+    <span class="login-video-kicker">A BETTER KIND OF EVERYDAY</span>
+    <h1>Everyday finds.<br>Little moments of joy.</h1>
+    <p>Discover thoughtful picks for your home, your style, and everything in between.</p>
+  </div>
+  <a class="login-video-credit" id="login-video-credit" href="video-credits.html" target="_blank" rel="noopener">Video credits</a>
+  <button class="login-video-toggle" id="login-video-toggle" type="button" aria-label="Pause the login background video" aria-pressed="true">Pause video</button>
+  <div class="modal-backdrop" id="auth-backdrop" hidden></div>
+  <section class="app-modal auth-modal" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title" hidden>
+    <button class="modal-close" type="button" data-close-modal aria-label="Close dialog">×</button>
+    <div class="auth-panel-inner">
+      <div class="modal-brand"><span class="modal-brand-mark">✦</span><span>QUICK<span>CART</span></span></div>
+      <p class="section-kicker">YOUR NEXT GOOD FIND STARTS HERE</p>
+      <h2 id="auth-title">Customer sign in</h2>
+      <div class="login-promo-card">
+        <div class="login-promo-copy">
+          <span>SMALL FINDS, BIG JOY</span>
+          <strong>Make room for a little lovely.</strong>
+          <p>Thoughtful everyday picks, delivered with care.</p>
+        </div>
+        <img src="assets/quickcart-login-feature.jpg" alt="A handmade ceramic mug in a warm, softly lit setting">
+      </div>
+      <div class="auth-switcher" role="tablist" aria-label="Account options">
+        <button type="button" class="auth-tab active" data-auth-view="login" role="tab" aria-selected="true">Sign in</button>
+        <button type="button" class="auth-tab" data-auth-view="register" role="tab" aria-selected="false">Create account</button>
+        <button type="button" class="auth-tab" data-auth-view="reset" role="tab" aria-selected="false">Reset password</button>
+      </div>
+      <div class="role-login-tabs" id="login-role-tabs" role="tablist" aria-label="Choose account type">
+        <button type="button" class="role-login-tab active" data-login-role="customer" role="tab" aria-selected="true">Customer</button>
+        <button type="button" class="role-login-tab" data-login-role="staff" role="tab" aria-selected="false">Staff</button>
+        <button type="button" class="role-login-tab" data-login-role="admin" role="tab" aria-selected="false">Admin</button>
+      </div>
+      <p class="login-role-copy" id="login-role-copy">Sign in with your Customer account.</p>
+      <p class="auth-feedback" id="auth-feedback" role="status" aria-live="polite"></p>
+      <form class="auth-form" id="login-form" data-auth-form="login">
+        <label>Email address<input name="email" type="email" autocomplete="username" required placeholder="you@example.com"></label>
+        <label>Password<span class="password-input"><input name="password" type="password" autocomplete="current-password" required placeholder="Your password"><button class="password-toggle" type="button" data-toggle-password aria-label="Show password">Show</button></span></label>
+        <button class="primary-action" id="login-submit" type="submit">Sign in as Customer <span aria-hidden="true">→</span></button>
+        <p class="demo-hint">Choose a demo account to fill the form, then press Sign in.</p>
+        <div class="demo-accounts">
+          <button type="button" data-demo-login="customer">Customer <span>Cust@1234</span></button>
+          <button type="button" data-demo-login="staff">Staff <span>Staff@123</span></button>
+          <button type="button" data-demo-login="admin">Admin <span>Admin@123</span></button>
+        </div>
+      </form>
+      <form class="auth-form" id="register-form" data-auth-form="register" hidden>
+        <label>Your name<input name="name" type="text" autocomplete="name" required minlength="2" placeholder="How should we call you?"></label>
+        <label>Email address<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+        <label>Create password<span class="password-input"><input name="password" type="password" autocomplete="new-password" required><button class="password-toggle" type="button" data-toggle-password aria-label="Show password">Show</button></span></label>
+        <ul class="password-checklist" id="register-checklist">
+          <li data-password-rule="length"><span>1</span> At least 8 characters</li>
+          <li data-password-rule="upper"><span>2</span> One uppercase letter</li>
+          <li data-password-rule="lower"><span>3</span> One lowercase letter</li>
+          <li data-password-rule="number"><span>4</span> One number</li>
+          <li data-password-rule="special"><span>5</span> One special character</li>
+        </ul>
+        <label>Confirm password<span class="password-input"><input name="confirm" type="password" autocomplete="new-password" required><button class="password-toggle" type="button" data-toggle-password aria-label="Show password">Show</button></span></label>
+        <p class="match-hint" id="register-match"></p>
+        <button class="primary-action" id="register-submit" type="submit" disabled>Create customer account <span aria-hidden="true">→</span></button>
+        <p class="demo-hint">New accounts start with Customer access.</p>
+      </form>
+      <form class="auth-form" id="reset-form" data-auth-form="reset" hidden>
+        <p class="reset-note">Enter the email on your account and choose a new password. This demo stores accounts in this browser.</p>
+        <label>Email address<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+        <label>New password<span class="password-input"><input name="password" type="password" autocomplete="new-password" required><button class="password-toggle" type="button" data-toggle-password aria-label="Show password">Show</button></span></label>
+        <ul class="password-checklist" id="reset-checklist">
+          <li data-password-rule="length"><span>1</span> At least 8 characters</li>
+          <li data-password-rule="upper"><span>2</span> One uppercase letter</li>
+          <li data-password-rule="lower"><span>3</span> One lowercase letter</li>
+          <li data-password-rule="number"><span>4</span> One number</li>
+          <li data-password-rule="special"><span>5</span> One special character</li>
+        </ul>
+        <label>Confirm new password<span class="password-input"><input name="confirm" type="password" autocomplete="new-password" required><button class="password-toggle" type="button" data-toggle-password aria-label="Show password">Show</button></span></label>
+        <p class="match-hint" id="reset-match"></p>
+        <button class="primary-action" id="reset-submit" type="submit" disabled>Save new password <span aria-hidden="true">→</span></button>
+      </form>
+    </div>
+  </section>
+
+  <div class="modal-backdrop" id="voucher-backdrop" hidden></div>
+  <section class="app-modal voucher-modal" id="voucher-modal" role="dialog" aria-modal="true" aria-labelledby="voucher-title" hidden>
+    <button class="modal-close" type="button" data-close-modal aria-label="Close dialog">×</button>
+    <p class="section-kicker">A LITTLE EXTRA OFF</p>
+    <h2 id="voucher-title">Your vouchers</h2>
+    <p class="voucher-intro">Claim a voucher and use the code at checkout.</p>
+    <div id="voucher-content"></div>
+  </section>
+</body>
+</html>
