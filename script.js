@@ -3,6 +3,8 @@ const usersStorageKey = 'quickcart-users-v1';
 const sessionStorageKey = 'quickcart-session-v1';
 const ordersStorageKey = 'quickcart-orders-v1';
 const catalogUpgradeStorageKey = 'quickcart-catalog-upgrade-30-v1';
+const catalogCompletionStorageKey = 'quickcart-catalog-upgrade-31-v1';
+const catalogPriceUpgradeStorageKey = 'quickcart-product-prices-php-v1';
 const categories = ['Electronics', 'Fashion', 'Home & Living', 'Gadgets', 'Groceries', 'Beauty', 'Sports', 'Automotive'];
 
 const demoUsers = [
@@ -12,42 +14,57 @@ const demoUsers = [
 ];
 
 const defaultProducts = [
-  { id: 'earbuds-pro', title: 'SoundPop Pro wireless earbuds with noise cancelling', category: 'Electronics', price: 29.90, originalPrice: 49.90, rating: 4.9, sold: 1280, city: 'Quezon City', badge: 'Mall', image: 'https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=640&q=80', flash: true, flashSold: 82 },
-  { id: 'canvas-tote', title: 'Everyday canvas tote bag — roomy, sturdy & cute', category: 'Fashion', price: 12.50, originalPrice: 18.00, rating: 4.8, sold: 934, city: 'Makati City', badge: 'Preferred', image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=640&q=80', flash: true, flashSold: 67 },
-  { id: 'ceramic-mug', title: 'Cloud Nine handmade ceramic coffee mug', category: 'Home & Living', price: 8.90, originalPrice: 13.50, rating: 4.9, sold: 612, city: 'Cebu City', badge: 'Preferred', image: 'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=640&q=80', flash: false },
-  { id: 'smart-watch', title: 'Pulse Lite smart watch with wellness tracking', category: 'Gadgets', price: 34.00, originalPrice: 59.00, rating: 4.7, sold: 2100, city: 'Pasig City', badge: 'Mall', image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=640&q=80', flash: true, flashSold: 91 },
-  { id: 'honey-jar', title: 'Wildflower raw honey — locally harvested, 350g', category: 'Groceries', price: 9.75, originalPrice: 12.00, rating: 4.9, sold: 408, city: 'Davao City', badge: 'Preferred', image: 'https://images.unsplash.com/photo-1587049352851-8d4e89133924?auto=format&fit=crop&w=640&q=80', flash: false },
-  { id: 'glow-serum', title: 'Dew Drop vitamin C glow serum, 30ml', category: 'Beauty', price: 16.90, originalPrice: 24.00, rating: 4.8, sold: 1760, city: 'Makati City', badge: 'Mall', image: 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=640&q=80', flash: true, flashSold: 74 },
-  { id: 'yoga-mat', title: 'Move Easy non-slip yoga mat with carry strap', category: 'Sports', price: 22.00, originalPrice: 32.00, rating: 4.7, sold: 545, city: 'Taguig City', badge: 'Preferred', image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=640&q=80', flash: false },
-  { id: 'car-charger', title: 'Dual-port fast car charger with braided cable', category: 'Automotive', price: 11.90, originalPrice: 17.50, rating: 4.8, sold: 807, city: 'Quezon City', badge: 'Mall', image: 'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=640&q=80', flash: false },
-  { id: 'desk-lamp', title: 'Little Sun rechargeable touch desk lamp', category: 'Home & Living', price: 19.90, originalPrice: 29.90, rating: 4.9, sold: 382, city: 'Caloocan City', badge: 'Preferred', image: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=640&q=80', flash: true, flashSold: 58 },
-  { id: 'water-bottle', title: 'Sip Happy insulated stainless water bottle, 600ml', category: 'Sports', price: 14.50, originalPrice: 21.00, rating: 4.8, sold: 1422, city: 'Pasig City', badge: 'Mall', image: 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=640&q=80', flash: false },
-  { id: 'knit-cardigan', title: 'Sunday Soft oversized knit cardigan', category: 'Fashion', price: 27.90, originalPrice: 39.90, rating: 4.7, sold: 293, city: 'Makati City', badge: 'Preferred', image: 'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=640&q=80', flash: false },
-  { id: 'phone-stand', title: 'Foldable aluminum phone and tablet stand', category: 'Gadgets', price: 7.90, originalPrice: 12.00, rating: 4.8, sold: 2360, city: 'Quezon City', badge: 'Mall', image: 'https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?auto=format&fit=crop&w=640&q=80', flash: true, flashSold: 88 },
-  { id: 'face-cleanser', title: 'Kind Skin gentle daily face cleanser, 150ml', category: 'Beauty', price: 10.90, originalPrice: 15.90, rating: 4.9, sold: 1160, city: 'Cebu City', badge: 'Preferred', image: 'https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=640&q=80', flash: false },
-  { id: 'wireless-mouse', title: 'Click Quiet wireless mouse with smooth scroll', category: 'Electronics', price: 13.90, originalPrice: 20.00, rating: 4.6, sold: 687, city: 'Taguig City', badge: 'Mall', image: 'https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=640&q=80', flash: false },
-  { id: 'snack-box', title: 'Crunch Club mixed roasted nuts snack box, 12 packs', category: 'Groceries', price: 18.00, originalPrice: 23.50, rating: 4.8, sold: 321, city: 'Davao City', badge: 'Preferred', image: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=640&q=80', flash: false },
-  { id: 'car-organizer', title: 'Neat Ride backseat car organizer with tablet pocket', category: 'Automotive', price: 17.50, originalPrice: 25.00, rating: 4.7, sold: 219, city: 'Pasig City', badge: 'Preferred', image: 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=640&q=80', flash: false },
-  { id: 'mini-speaker', title: 'Pocket Beat mini Bluetooth speaker, splash resistant', category: 'Electronics', price: 24.90, originalPrice: 36.00, rating: 4.8, sold: 760, city: 'Makati City', badge: 'Mall', image: 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=640&q=80', flash: false },
-  { id: 'storage-basket', title: 'Soft woven storage basket for a tidy little home', category: 'Home & Living', price: 15.90, originalPrice: 22.00, rating: 4.9, sold: 477, city: 'Cebu City', badge: 'Preferred', image: 'https://images.unsplash.com/photo-1593085260707-5377ba37f868?auto=format&fit=crop&w=640&q=80', flash: false }
+  { id: 'earbuds-pro', title: 'SoundPop Pro wireless earbuds with noise cancelling', category: 'Electronics', price: 1499, originalPrice: 2499, rating: 4.9, sold: 1280, city: 'Quezon City', badge: 'Mall', image: 'https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=640&q=80', flash: true, flashSold: 82 },
+  { id: 'canvas-tote', title: 'Everyday canvas tote bag — roomy, sturdy & cute', category: 'Fashion', price: 349, originalPrice: 499, rating: 4.8, sold: 934, city: 'Makati City', badge: 'Preferred', image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=640&q=80', flash: true, flashSold: 67 },
+  { id: 'ceramic-mug', title: 'Cloud Nine handmade ceramic coffee mug', category: 'Home & Living', price: 249, originalPrice: 399, rating: 4.9, sold: 612, city: 'Cebu City', badge: 'Preferred', image: 'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=640&q=80', flash: false },
+  { id: 'smart-watch', title: 'Pulse Lite smart watch with wellness tracking', category: 'Gadgets', price: 1299, originalPrice: 1999, rating: 4.7, sold: 2100, city: 'Pasig City', badge: 'Mall', image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=640&q=80', flash: true, flashSold: 91 },
+  { id: 'honey-jar', title: 'Wildflower raw honey — locally harvested, 350g', category: 'Groceries', price: 299, originalPrice: 379, rating: 4.9, sold: 408, city: 'Davao City', badge: 'Preferred', image: 'https://images.unsplash.com/photo-1587049352851-8d4e89133924?auto=format&fit=crop&w=640&q=80', flash: false },
+  { id: 'glow-serum', title: 'Dew Drop vitamin C glow serum, 30ml', category: 'Beauty', price: 499, originalPrice: 699, rating: 4.8, sold: 1760, city: 'Makati City', badge: 'Mall', image: 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=640&q=80', flash: true, flashSold: 74 },
+  { id: 'yoga-mat', title: 'Move Easy non-slip yoga mat with carry strap', category: 'Sports', price: 799, originalPrice: 1099, rating: 4.7, sold: 545, city: 'Taguig City', badge: 'Preferred', image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=640&q=80', flash: false },
+  { id: 'car-charger', title: 'Dual-port fast car charger with braided cable', category: 'Automotive', price: 349, originalPrice: 499, rating: 4.8, sold: 807, city: 'Quezon City', badge: 'Mall', image: 'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=640&q=80', flash: false },
+  { id: 'desk-lamp', title: 'Little Sun rechargeable touch desk lamp', category: 'Home & Living', price: 699, originalPrice: 999, rating: 4.9, sold: 382, city: 'Caloocan City', badge: 'Preferred', image: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=640&q=80', flash: true, flashSold: 58 },
+  { id: 'water-bottle', title: 'Sip Happy insulated stainless water bottle, 600ml', category: 'Sports', price: 499, originalPrice: 699, rating: 4.8, sold: 1422, city: 'Pasig City', badge: 'Mall', image: 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=640&q=80', flash: false },
+  { id: 'knit-cardigan', title: 'Sunday Soft oversized knit cardigan', category: 'Fashion', price: 899, originalPrice: 1299, rating: 4.7, sold: 293, city: 'Makati City', badge: 'Preferred', image: 'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=640&q=80', flash: false },
+  { id: 'phone-stand', title: 'Foldable aluminum phone and tablet stand', category: 'Gadgets', price: 199, originalPrice: 349, rating: 4.8, sold: 2360, city: 'Quezon City', badge: 'Mall', image: 'https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?auto=format&fit=crop&w=640&q=80', flash: true, flashSold: 88 },
+  { id: 'face-cleanser', title: 'Kind Skin gentle daily face cleanser, 150ml', category: 'Beauty', price: 299, originalPrice: 449, rating: 4.9, sold: 1160, city: 'Cebu City', badge: 'Preferred', image: 'https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=640&q=80', flash: false },
+  { id: 'wireless-mouse', title: 'Click Quiet wireless mouse with smooth scroll', category: 'Electronics', price: 449, originalPrice: 699, rating: 4.6, sold: 687, city: 'Taguig City', badge: 'Mall', image: 'https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=640&q=80', flash: false },
+  { id: 'snack-box', title: 'Crunch Club mixed roasted nuts snack box, 12 packs', category: 'Groceries', price: 549, originalPrice: 699, rating: 4.8, sold: 321, city: 'Davao City', badge: 'Preferred', image: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=640&q=80', flash: false },
+  { id: 'car-organizer', title: 'Neat Ride backseat car organizer with tablet pocket', category: 'Automotive', price: 599, originalPrice: 899, rating: 4.7, sold: 219, city: 'Pasig City', badge: 'Preferred', image: 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=640&q=80', flash: false },
+  { id: 'mini-speaker', title: 'Pocket Beat mini Bluetooth speaker, splash resistant', category: 'Electronics', price: 899, originalPrice: 1299, rating: 4.8, sold: 760, city: 'Makati City', badge: 'Mall', image: 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=640&q=80', flash: false },
+  { id: 'storage-basket', title: 'Soft woven storage basket for a tidy little home', category: 'Home & Living', price: 449, originalPrice: 649, rating: 4.9, sold: 477, city: 'Cebu City', badge: 'Preferred', image: 'https://images.unsplash.com/photo-1593085260707-5377ba37f868?auto=format&fit=crop&w=640&q=80', flash: false }
 ];
 
 const catalogUpgradeProducts = [
-  { id: 'cozy-fleece-hoodie', title: 'Cozy Cloud relaxed fleece hoodie', category: 'Fashion', price: 25.90, originalPrice: 36.00, rating: 4.8, sold: 584, city: 'Makati City', badge: 'Preferred', image: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=640&q=80', flash: true, flashSold: 61 },
-  { id: 'daytrip-backpack', title: 'Daytrip lightweight everyday backpack', category: 'Fashion', price: 21.50, originalPrice: 30.00, rating: 4.7, sold: 436, city: 'Quezon City', badge: 'Mall', image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=640&q=80', flash: false },
-  { id: 'snap-mini-camera', title: 'Snap Mini instant print camera', category: 'Gadgets', price: 48.00, originalPrice: 64.00, rating: 4.9, sold: 318, city: 'Pasig City', badge: 'Mall', image: 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=640&q=80', flash: true, flashSold: 53 },
-  { id: 'laptop-sleeve', title: 'SoftGuard padded laptop sleeve', category: 'Gadgets', price: 18.90, originalPrice: 26.00, rating: 4.8, sold: 529, city: 'Taguig City', badge: 'Preferred', image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=640&q=80', flash: false },
-  { id: 'matcha-green-tea', title: 'Matcha Moment premium green tea, 20 sachets', category: 'Groceries', price: 7.90, originalPrice: 10.50, rating: 4.9, sold: 693, city: 'Davao City', badge: 'Preferred', image: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=640&q=80', flash: true, flashSold: 46 },
-  { id: 'harvest-granola', title: 'Harvest bowl fruit and oat granola mix', category: 'Groceries', price: 11.50, originalPrice: 15.00, rating: 4.8, sold: 372, city: 'Cebu City', badge: 'Mall', image: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=640&q=80', flash: false },
-  { id: 'silk-touch-lip-care', title: 'Silk Touch nourishing lip care set', category: 'Beauty', price: 8.50, originalPrice: 12.00, rating: 4.8, sold: 812, city: 'Makati City', badge: 'Mall', image: 'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=640&q=80', flash: false },
-  { id: 'calm-skin-moisturizer', title: 'Calm Skin daily face moisturizer, 50ml', category: 'Beauty', price: 14.90, originalPrice: 20.00, rating: 4.9, sold: 946, city: 'Quezon City', badge: 'Preferred', image: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=640&q=80', flash: true, flashSold: 69 },
-  { id: 'swift-run-sneakers', title: 'Swift Run cushioned training sneakers', category: 'Sports', price: 32.00, originalPrice: 45.00, rating: 4.8, sold: 718, city: 'Pasig City', badge: 'Mall', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=640&q=80', flash: true, flashSold: 77 },
-  { id: 'home-strength-dumbbells', title: 'Home Strength neoprene dumbbell pair', category: 'Sports', price: 16.90, originalPrice: 23.00, rating: 4.7, sold: 289, city: 'Taguig City', badge: 'Preferred', image: 'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=640&q=80', flash: false },
-  { id: 'citydrive-car-care', title: 'CityDrive all-weather car care kit', category: 'Automotive', price: 23.90, originalPrice: 34.00, rating: 4.8, sold: 241, city: 'Quezon City', badge: 'Mall', image: 'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=640&q=80', flash: false },
-  { id: 'road-ready-tire-kit', title: 'Road Ready compact tire inflator kit', category: 'Automotive', price: 29.00, originalPrice: 39.00, rating: 4.7, sold: 197, city: 'Makati City', badge: 'Preferred', image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=640&q=80', flash: true, flashSold: 38 }
+  { id: 'cozy-fleece-hoodie', title: 'Cozy Cloud relaxed fleece hoodie', category: 'Fashion', price: 899, originalPrice: 1299, rating: 4.8, sold: 584, city: 'Makati City', badge: 'Preferred', image: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=640&q=80', flash: true, flashSold: 61 },
+  { id: 'daytrip-backpack', title: 'Daytrip lightweight everyday backpack', category: 'Fashion', price: 999, originalPrice: 1499, rating: 4.7, sold: 436, city: 'Quezon City', badge: 'Mall', image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=640&q=80', flash: false },
+  { id: 'snap-mini-camera', title: 'Snap Mini instant print camera', category: 'Gadgets', price: 3299, originalPrice: 4499, rating: 4.9, sold: 318, city: 'Pasig City', badge: 'Mall', image: 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=640&q=80', flash: true, flashSold: 53 },
+  { id: 'laptop-sleeve', title: 'SoftGuard padded laptop sleeve', category: 'Gadgets', price: 499, originalPrice: 799, rating: 4.8, sold: 529, city: 'Taguig City', badge: 'Preferred', image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=640&q=80', flash: false },
+  { id: 'matcha-green-tea', title: 'Matcha Moment premium green tea, 20 sachets', category: 'Groceries', price: 299, originalPrice: 399, rating: 4.9, sold: 693, city: 'Davao City', badge: 'Preferred', image: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=640&q=80', flash: true, flashSold: 46 },
+  { id: 'harvest-granola', title: 'Harvest bowl fruit and oat granola mix', category: 'Groceries', price: 349, originalPrice: 499, rating: 4.8, sold: 372, city: 'Cebu City', badge: 'Mall', image: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=640&q=80', flash: false },
+  { id: 'silk-touch-lip-care', title: 'Silk Touch nourishing lip care set', category: 'Beauty', price: 199, originalPrice: 299, rating: 4.8, sold: 812, city: 'Makati City', badge: 'Mall', image: 'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=640&q=80', flash: false },
+  { id: 'calm-skin-moisturizer', title: 'Calm Skin daily face moisturizer, 50ml', category: 'Beauty', price: 449, originalPrice: 649, rating: 4.9, sold: 946, city: 'Quezon City', badge: 'Preferred', image: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=640&q=80', flash: true, flashSold: 69 },
+  { id: 'swift-run-sneakers', title: 'Swift Run cushioned training sneakers', category: 'Sports', price: 1799, originalPrice: 2499, rating: 4.8, sold: 718, city: 'Pasig City', badge: 'Mall', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=640&q=80', flash: true, flashSold: 77 },
+  { id: 'home-strength-dumbbells', title: 'Home Strength neoprene dumbbell pair', category: 'Sports', price: 699, originalPrice: 999, rating: 4.7, sold: 289, city: 'Taguig City', badge: 'Preferred', image: 'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=640&q=80', flash: false },
+  { id: 'citydrive-car-care', title: 'CityDrive all-weather car care kit', category: 'Automotive', price: 999, originalPrice: 1499, rating: 4.8, sold: 241, city: 'Quezon City', badge: 'Mall', image: 'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=640&q=80', flash: false },
+  { id: 'road-ready-tire-kit', title: 'Road Ready compact tire inflator kit', category: 'Automotive', price: 1799, originalPrice: 2499, rating: 4.7, sold: 197, city: 'Makati City', badge: 'Preferred', image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=640&q=80', flash: true, flashSold: 38 }
 ];
 
-defaultProducts.push(...catalogUpgradeProducts);
+const catalogCompletionProduct = {
+  id: 'keyclick-wireless-keyboard',
+  title: 'KeyClick slim wireless keyboard with quiet keys',
+  category: 'Electronics',
+  price: 999,
+  originalPrice: 1499,
+  rating: 4.8,
+  sold: 431,
+  city: 'Quezon City',
+  badge: 'Mall',
+  image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=640&q=80',
+  flash: true,
+  flashSold: 57
+};
+
+defaultProducts.push(...catalogUpgradeProducts, catalogCompletionProduct);
 
 function readStorage(key, fallback) {
   try {
@@ -113,6 +130,30 @@ function loadProducts() {
       loadedProducts = [...loadedProducts, ...additions];
       localStorage.setItem(productStorageKey, JSON.stringify(loadedProducts));
       localStorage.setItem(catalogUpgradeStorageKey, 'done');
+    }
+    if (localStorage.getItem(catalogCompletionStorageKey) !== 'done') {
+      if (!loadedProducts.some((product) => product.id === catalogCompletionProduct.id)) {
+        loadedProducts = [...loadedProducts, { ...catalogCompletionProduct, stock: 50 }];
+        localStorage.setItem(productStorageKey, JSON.stringify(loadedProducts));
+      }
+      localStorage.setItem(catalogCompletionStorageKey, 'done');
+    }
+    if (localStorage.getItem(catalogPriceUpgradeStorageKey) !== 'done') {
+      const currentPrices = new Map(defaultProducts.map((product) => [
+        product.id,
+        { price: product.price, originalPrice: product.originalPrice }
+      ]));
+      let pricesChanged = false;
+      loadedProducts = loadedProducts.map((product) => {
+        const prices = currentPrices.get(product.id);
+        if (!prices) return product;
+        if (product.price !== prices.price || product.originalPrice !== prices.originalPrice) {
+          pricesChanged = true;
+        }
+        return { ...product, ...prices };
+      });
+      if (pricesChanged) localStorage.setItem(productStorageKey, JSON.stringify(loadedProducts));
+      localStorage.setItem(catalogPriceUpgradeStorageKey, 'done');
     }
   } catch (error) {
     console.warn('QUICKCART could not upgrade the saved catalog.', error);
